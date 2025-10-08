@@ -14,7 +14,7 @@ table Product
 		dataType: int64
 		formatString: 0
 		lineageTag: 08d015d5-9459-416f-aa22-15d645703b99
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: ProductSubCategoryKey
 
 		annotation SummarizationSetBy = Automatic

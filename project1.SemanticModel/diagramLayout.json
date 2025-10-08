@@ -5,13 +5,13 @@
       "ordinal": 0,
       "scrollPosition": {
         "x": 0,
-        "y": 0
+        "y": 549
       },
       "nodes": [
         {
           "location": {
-            "x": 833.65840717078891,
-            "y": 501.10389227095891
+            "x": 0,
+            "y": 525.10389227095891
           },
           "nodeIndex": "Customer",
           "nodeLineageTag": "f65f10f8-1315-4330-a51f-a3c0ed16bde9",
@@ -23,8 +23,8 @@
         },
         {
           "location": {
-            "x": 1117.6584071707889,
-            "y": 501.10389227095891
+            "x": 710.65840717078891,
+            "y": 396.10389227095891
           },
           "nodeIndex": "Date",
           "nodeLineageTag": "96f4263d-0549-4afa-a64c-2645b67a2144",
@@ -75,8 +75,8 @@
         },
         {
           "location": {
-            "x": 491.24901029004582,
-            "y": -50
+            "x": 575.24901029004582,
+            "y": 0
           },
           "nodeIndex": "Reseller",
           "nodeLineageTag": "7529fefb-9966-47f5-8d46-155b53e53937",
@@ -107,7 +107,7 @@
           "nodeIndex": "Sales Territory",
           "nodeLineageTag": "5d41c947-035a-4acf-9466-7948cb227f7b",
           "size": {
-            "height": 176,
+            "height": 190,
             "width": 234
           },
           "zIndex": 0

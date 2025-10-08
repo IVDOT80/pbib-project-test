@@ -5,7 +5,7 @@ table Reseller
 		dataType: int64
 		formatString: 0
 		lineageTag: 25055a50-4ffc-4e5c-b935-f1b476282e2f
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: ResellerKey
 
 		annotation SummarizationSetBy = Automatic

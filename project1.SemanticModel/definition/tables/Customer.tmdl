@@ -5,7 +5,7 @@ table Customer
 		dataType: int64
 		formatString: 0
 		lineageTag: d7dc7708-bbe4-456f-b19c-5ceac10d6e81
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: CustomerKey
 
 		annotation SummarizationSetBy = Automatic

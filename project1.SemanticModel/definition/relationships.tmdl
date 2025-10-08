@@ -8,30 +8,41 @@ relationship a6a6d8c9-f0e8-43f9-9cc3-17b7af7ed83a
 	fromColumn: Date.'Full Date'
 	toColumn: LocalDateTable_298a54e5-5e6f-4240-87f9-5759285e421a.Date
 
-relationship AutoDetected_14746d44-bb9b-474f-983a-fb5cb5cb8865
+relationship 2ca69cd5-12dc-730c-b150-9e5f664c768b
+	fromColumn: Sales.SalesTerritoryKey
+	toColumn: 'Sales Territory'.SalesTerritoryKey
+
+relationship 56569760-52fd-87e2-fa3f-52f188f0fb5a
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Sales.CustomerKey
+	toColumn: Customer.CustomerKey
+
+relationship 856e496e-51f5-ec20-7c98-f1f92464f3b0
+	fromColumn: Sales.DueDateKey
+	toColumn: Date.Date
+
+relationship c245727b-27ca-73e4-0923-892cc64f8775
+	isActive: false
+	fromColumn: Sales.OrderDateKey
+	toColumn: Date.Date
+
+relationship 55b56973-488d-bc29-876d-777fe37ededb
+	isActive: false
+	fromColumn: Sales.ShipDateKey
+	toColumn: Date.Date
+
+relationship 6fe1b039-ad70-9486-dc37-b12430d0415f
 	fromColumn: Sales.ProductKey
 	toColumn: Product.ProductKey
 
-relationship AutoDetected_71bc5859-f3cf-45bc-b1c1-14e2304b03b8
-	fromColumn: Product.ProductSubCategoryKey
-	toColumn: ProductCategory.ProductSubcategoryKey
-
-relationship AutoDetected_8a5367cc-770f-4d30-8fe9-1e34e2a55ee9
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
-	fromColumn: ProductSubCategory.ProductSubcategoryKey
-	toColumn: ProductCategory.ProductSubcategoryKey
-
-relationship AutoDetected_ad293fd1-f475-4d14-bb62-d807e70dbc7b
-	isActive: false
+relationship 187b365c-b3ce-f552-5880-06dd39ce612d
 	fromColumn: Product.ProductSubcategory
 	toColumn: ProductSubCategory.ProductSubcategory
 
-relationship AutoDetected_a9dc5890-c6fa-4a67-a3f8-e5ebb72d93c2
-	fromColumn: Sales.ResellerKey
-	toColumn: Reseller.ResellerKey
-
-relationship AutoDetected_fd4c4570-98f4-46d7-942b-b445d248515d
-	fromColumn: Sales.SalesTerritoryKey
-	toColumn: 'Sales Territory'.SalesTerritoryKey
+relationship 6e1414e2-e559-5f48-5127-f3656db95223
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: ProductCategory.ProductSubcategoryKey
+	toColumn: ProductSubCategory.ProductSubcategoryKey
 

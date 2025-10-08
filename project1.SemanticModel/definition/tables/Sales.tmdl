@@ -14,7 +14,7 @@ table Sales
 		dataType: int64
 		formatString: 0
 		lineageTag: 81601522-34be-415f-8571-d8e545b58dde
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: ResellerKey
 
 		annotation SummarizationSetBy = Automatic
@@ -23,7 +23,7 @@ table Sales
 		dataType: int64
 		formatString: 0
 		lineageTag: a68fb6fb-b505-4877-ab9c-7cc94a7e1196
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: CustomerKey
 
 		annotation SummarizationSetBy = Automatic
@@ -50,7 +50,7 @@ table Sales
 		dataType: int64
 		formatString: 0
 		lineageTag: 5882a441-88ee-41f9-8b15-af21c0fbd3b0
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: DueDateKey
 
 		annotation SummarizationSetBy = Automatic
