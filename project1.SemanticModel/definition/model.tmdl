@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Date","Customer","Product","ProductCategory","Reseller","ProductSubCategory","Sales","Sales Territory"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Date
+ref table DateTableTemplate_ed3d68ef-aca0-4e6d-a295-99e9b76c26f9
+ref table LocalDateTable_8c779f0d-a725-40b9-8eec-a50e49de3e67
+ref table LocalDateTable_298a54e5-5e6f-4240-87f9-5759285e421a
+ref table Customer
+ref table Product
+ref table ProductCategory
+ref table Reseller
+ref table ProductSubCategory
+ref table Sales
+ref table 'Sales Territory'
+
+ref cultureInfo en-US
+

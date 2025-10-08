@@ -1,0 +1,102 @@
+table Product
+	lineageTag: 08789109-d463-45d0-8ce9-1e83336fce0f
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ebf42938-1fb7-4896-bcf0-f056b87341c5
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubCategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 08d015d5-9459-416f-aa22-15d645703b99
+		summarizeBy: none
+		sourceColumn: ProductSubCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: 2cdcaa64-0c29-4b3a-ba72-778320d54ad8
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 532a0a18-31dc-4afc-868d-bf0983409f24
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Standard Cost'
+		dataType: double
+		lineageTag: 10d1cce8-4a95-43e6-a71b-560822d21bcf
+		summarizeBy: sum
+		sourceColumn: Standard Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Color
+		dataType: string
+		lineageTag: fe85d47b-1b07-4652-be67-038697bac287
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'List Price'
+		dataType: double
+		lineageTag: 863d66b1-f123-4b19-a4fc-3049ca6a9fbf
+		summarizeBy: sum
+		sourceColumn: List Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Model
+		dataType: string
+		lineageTag: 5c9791ca-9a7d-419f-bd38-47c7af97bc5b
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubcategory
+		dataType: string
+		lineageTag: e262f11d-01e1-4a18-acb2-bab6714e19fd
+		summarizeBy: none
+		sourceColumn: ProductSubcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategory
+		dataType: string
+		lineageTag: af42eace-b49a-461f-8efd-2c85f2ed8c59
+		summarizeBy: none
+		sourceColumn: ProductCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Users\IVDOT\Desktop\PowerBI_101_Youtube\Datasets\Test\AdventureWorks Sales - Copy.xlsx"), null, true),
+				    Product_Sheet = Source{[Item="Product",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Product_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductKey", Int64.Type}, {"ProductSubCategoryKey", Int64.Type}, {"SKU", type text}, {"Product", type text}, {"Standard Cost", type number}, {"Color", type text}, {"List Price", type number}, {"Model", type text}, {"ProductSubcategory", type text}, {"ProductCategory", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

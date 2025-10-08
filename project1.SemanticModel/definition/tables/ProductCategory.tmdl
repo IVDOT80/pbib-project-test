@@ -1,0 +1,42 @@
+table ProductCategory
+	lineageTag: 3a70a731-08c8-478c-803b-1776fbdbafc0
+
+	column ProductSubcategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 958acbb7-208d-4bfe-9b71-e093df73cc96
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e0b8fe8a-9ddd-426b-abf7-3eadf83a97b5
+		summarizeBy: none
+		sourceColumn: ProductCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategory
+		dataType: string
+		lineageTag: 68c948a2-d15b-4f58-b3d4-7437c8f51627
+		summarizeBy: none
+		sourceColumn: ProductCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProductCategory = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Users\IVDOT\Desktop\PowerBI_101_Youtube\Datasets\Test\AdventureWorks Sales - Copy.xlsx"), null, true),
+				    ProductCategory_Sheet = Source{[Item="ProductCategory",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(ProductCategory_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductSubcategoryKey", Int64.Type}, {"ProductCategoryKey", Int64.Type}, {"ProductCategory", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

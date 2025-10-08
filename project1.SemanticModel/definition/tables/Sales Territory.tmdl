@@ -1,0 +1,49 @@
+table 'Sales Territory'
+	lineageTag: 5d41c947-035a-4acf-9466-7948cb227f7b
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 97b33c78-58a6-402d-a4ba-440d02081dc6
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 0bedb446-b876-432d-ac7d-3b1572b1ef48
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 7c6fbe41-fd55-4d10-81b3-fc0a7a4c2e62
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Group
+		dataType: string
+		lineageTag: 79cced7f-990f-42df-8bc9-4ebc0e0c613f
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales Territory' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Users\IVDOT\Desktop\PowerBI_101_Youtube\Datasets\Test\AdventureWorks Sales - Copy.xlsx"), null, true),
+				    #"Sales Territory_Sheet" = Source{[Item="Sales Territory",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Sales Territory_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"SalesTerritoryKey", Int64.Type}, {"Region", type text}, {"Country", type text}, {"Group", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
