@@ -13,32 +13,12 @@ relationship 2ca69cd5-12dc-730c-b150-9e5f664c768b
 	toColumn: 'Sales Territory'.SalesTerritoryKey
 
 relationship 56569760-52fd-87e2-fa3f-52f188f0fb5a
-	crossFilteringBehavior: bothDirections
-	toCardinality: many
 	fromColumn: Sales.CustomerKey
 	toColumn: Customer.CustomerKey
-
-relationship 856e496e-51f5-ec20-7c98-f1f92464f3b0
-	fromColumn: Sales.DueDateKey
-	toColumn: Date.Date
-
-relationship c245727b-27ca-73e4-0923-892cc64f8775
-	isActive: false
-	fromColumn: Sales.OrderDateKey
-	toColumn: Date.Date
-
-relationship 55b56973-488d-bc29-876d-777fe37ededb
-	isActive: false
-	fromColumn: Sales.ShipDateKey
-	toColumn: Date.Date
 
 relationship 6fe1b039-ad70-9486-dc37-b12430d0415f
 	fromColumn: Sales.ProductKey
 	toColumn: Product.ProductKey
-
-relationship 187b365c-b3ce-f552-5880-06dd39ce612d
-	fromColumn: Product.ProductSubcategory
-	toColumn: ProductSubCategory.ProductSubcategory
 
 relationship 6e1414e2-e559-5f48-5127-f3656db95223
 	crossFilteringBehavior: bothDirections

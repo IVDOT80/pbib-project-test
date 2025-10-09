@@ -2,8 +2,7 @@ table Customer
 	lineageTag: f65f10f8-1315-4330-a51f-a3c0ed16bde9
 
 	column CustomerKey
-		dataType: int64
-		formatString: 0
+		dataType: string
 		lineageTag: d7dc7708-bbe4-456f-b19c-5ceac10d6e81
 		summarizeBy: none
 		sourceColumn: CustomerKey
@@ -65,9 +64,13 @@ table Customer
 				    Source = Excel.Workbook(File.Contents("D:\Users\IVDOT\Desktop\PowerBI_101_Youtube\Datasets\Test\AdventureWorks Sales - Copy.xlsx"), null, true),
 				    Customer_Sheet = Source{[Item="Customer",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Customer_Sheet, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerKey", Int64.Type}, {"Customer ID", type text}, {"Customer", type text}, {"City", type text}, {"State-Province", type text}, {"Country-Region", type text}, {"Postal Code", type text}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerKey", Int64.Type}, {"Customer ID", type text}, {"Customer", type text}, {"City", type text}, {"State-Province", type text}, {"Country-Region", type text}, {"Postal Code", type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"CustomerKey"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Duplicates",{{"CustomerKey", type text}})
 				in
-				    #"Changed Type"
+				    #"Changed Type1"
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 

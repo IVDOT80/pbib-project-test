@@ -2,8 +2,7 @@ table Product
 	lineageTag: 08789109-d463-45d0-8ce9-1e83336fce0f
 
 	column ProductKey
-		dataType: int64
-		formatString: 0
+		dataType: string
 		lineageTag: ebf42938-1fb7-4896-bcf0-f056b87341c5
 		summarizeBy: none
 		sourceColumn: ProductKey
@@ -11,10 +10,9 @@ table Product
 		annotation SummarizationSetBy = Automatic
 
 	column ProductSubCategoryKey
-		dataType: int64
-		formatString: 0
+		dataType: string
 		lineageTag: 08d015d5-9459-416f-aa22-15d645703b99
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: ProductSubCategoryKey
 
 		annotation SummarizationSetBy = Automatic
@@ -36,9 +34,9 @@ table Product
 		annotation SummarizationSetBy = Automatic
 
 	column 'Standard Cost'
-		dataType: double
+		dataType: decimal
 		lineageTag: 10d1cce8-4a95-43e6-a71b-560822d21bcf
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Standard Cost
 
 		annotation SummarizationSetBy = Automatic
@@ -54,9 +52,9 @@ table Product
 		annotation SummarizationSetBy = Automatic
 
 	column 'List Price'
-		dataType: double
+		dataType: decimal
 		lineageTag: 863d66b1-f123-4b19-a4fc-3049ca6a9fbf
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: List Price
 
 		annotation SummarizationSetBy = Automatic
@@ -71,22 +69,6 @@ table Product
 
 		annotation SummarizationSetBy = Automatic
 
-	column ProductSubcategory
-		dataType: string
-		lineageTag: e262f11d-01e1-4a18-acb2-bab6714e19fd
-		summarizeBy: none
-		sourceColumn: ProductSubcategory
-
-		annotation SummarizationSetBy = Automatic
-
-	column ProductCategory
-		dataType: string
-		lineageTag: af42eace-b49a-461f-8efd-2c85f2ed8c59
-		summarizeBy: none
-		sourceColumn: ProductCategory
-
-		annotation SummarizationSetBy = Automatic
-
 	partition Product = m
 		mode: import
 		source =
@@ -94,9 +76,13 @@ table Product
 				    Source = Excel.Workbook(File.Contents("D:\Users\IVDOT\Desktop\PowerBI_101_Youtube\Datasets\Test\AdventureWorks Sales - Copy.xlsx"), null, true),
 				    Product_Sheet = Source{[Item="Product",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Product_Sheet, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductKey", Int64.Type}, {"ProductSubCategoryKey", Int64.Type}, {"SKU", type text}, {"Product", type text}, {"Standard Cost", type number}, {"Color", type text}, {"List Price", type number}, {"Model", type text}, {"ProductSubcategory", type text}, {"ProductCategory", type text}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductKey", Int64.Type}, {"ProductSubCategoryKey", Int64.Type}, {"SKU", type text}, {"Product", type text}, {"Standard Cost", type number}, {"Color", type text}, {"List Price", type number}, {"Model", type text}, {"ProductSubcategory", type text}, {"ProductCategory", type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"ProductKey", type text}, {"ProductSubCategoryKey", type text}, {"SKU", type text}, {"Standard Cost", Currency.Type}, {"List Price", Currency.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type1",{"ProductSubcategory", "ProductCategory"})
 				in
-				    #"Changed Type"
+				    #"Removed Columns"
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 

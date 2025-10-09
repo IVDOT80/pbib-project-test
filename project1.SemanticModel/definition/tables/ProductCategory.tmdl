@@ -2,8 +2,7 @@ table ProductCategory
 	lineageTag: 3a70a731-08c8-478c-803b-1776fbdbafc0
 
 	column ProductSubcategoryKey
-		dataType: int64
-		formatString: 0
+		dataType: string
 		lineageTag: 958acbb7-208d-4bfe-9b71-e093df73cc96
 		summarizeBy: none
 		sourceColumn: ProductSubcategoryKey
@@ -11,10 +10,9 @@ table ProductCategory
 		annotation SummarizationSetBy = Automatic
 
 	column ProductCategoryKey
-		dataType: int64
-		formatString: 0
+		dataType: string
 		lineageTag: e0b8fe8a-9ddd-426b-abf7-3eadf83a97b5
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: ProductCategoryKey
 
 		annotation SummarizationSetBy = Automatic
@@ -34,9 +32,12 @@ table ProductCategory
 				    Source = Excel.Workbook(File.Contents("D:\Users\IVDOT\Desktop\PowerBI_101_Youtube\Datasets\Test\AdventureWorks Sales - Copy.xlsx"), null, true),
 				    ProductCategory_Sheet = Source{[Item="ProductCategory",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(ProductCategory_Sheet, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductSubcategoryKey", Int64.Type}, {"ProductCategoryKey", Int64.Type}, {"ProductCategory", type text}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductSubcategoryKey", Int64.Type}, {"ProductCategoryKey", Int64.Type}, {"ProductCategory", type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"ProductCategoryKey", type text}, {"ProductSubcategoryKey", type text}})
 				in
-				    #"Changed Type"
+				    #"Changed Type1"
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 
