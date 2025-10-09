@@ -67,7 +67,7 @@ table Sales
 
 	column 'Order Quantity'
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 3863039f-157f-4ae4-98db-175b8b6f65f6
 		summarizeBy: sum
 		sourceColumn: Order Quantity
@@ -125,13 +125,14 @@ table Sales
 
 	column 'Sales Amount'
 		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: b50f5b12-7489-471d-ae84-38ff36c939a2
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Sales Amount
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	partition Sales = m
 		mode: import
