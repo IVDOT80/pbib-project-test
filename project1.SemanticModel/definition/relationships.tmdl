@@ -26,3 +26,21 @@ relationship 6e1414e2-e559-5f48-5127-f3656db95223
 	fromColumn: ProductCategory.ProductSubcategoryKey
 	toColumn: ProductSubCategory.ProductSubcategoryKey
 
+relationship f6c74bad-3228-994e-e738-b3babdab5bd2
+	fromColumn: Sales.DueDateKey
+	toColumn: Date.DateKey
+
+relationship d6139df6-e7d7-2ae8-e204-4e1af73f7711
+	isActive: false
+	fromColumn: Sales.OrderDateKey
+	toColumn: Date.DateKey
+
+relationship a660bdf8-3184-544c-ac25-3e5c213b721a
+	isActive: false
+	fromColumn: Sales.ShipDateKey
+	toColumn: Date.DateKey
+
+relationship bd25f9be-f62e-e518-7e7e-8810b6549e8d
+	fromColumn: Product.ProductSubCategoryKey
+	toColumn: ProductCategory.ProductSubcategoryKey
+

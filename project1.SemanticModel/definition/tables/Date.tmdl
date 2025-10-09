@@ -5,7 +5,7 @@ table Date
 		dataType: int64
 		formatString: 0
 		lineageTag: cc6e53c9-8646-4e60-b478-a0069aed08fe
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: DateKey
 
 		annotation SummarizationSetBy = Automatic

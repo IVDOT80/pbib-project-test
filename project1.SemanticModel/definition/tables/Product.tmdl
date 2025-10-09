@@ -36,7 +36,7 @@ table Product
 	column 'Standard Cost'
 		dataType: decimal
 		lineageTag: 10d1cce8-4a95-43e6-a71b-560822d21bcf
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Standard Cost
 
 		annotation SummarizationSetBy = Automatic
@@ -54,7 +54,7 @@ table Product
 	column 'List Price'
 		dataType: decimal
 		lineageTag: 863d66b1-f123-4b19-a4fc-3049ca6a9fbf
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: List Price
 
 		annotation SummarizationSetBy = Automatic
