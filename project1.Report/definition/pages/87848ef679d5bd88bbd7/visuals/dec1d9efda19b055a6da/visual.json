@@ -2,11 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "dec1d9efda19b055a6da",
   "position": {
-    "x": 9.5681063122923575,
+    "x": 9.9748110831234253,
     "y": 0,
     "z": 0,
-    "height": 179.66777408637873,
-    "width": 398.67109634551491
+    "height": 126.9521410579345,
+    "width": 373.60201511335009,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "card",
@@ -373,28 +374,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "5eba67400b6487c95c8d",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Sales"
-                  }
-                },
-                "Property": "Sales Amount"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
