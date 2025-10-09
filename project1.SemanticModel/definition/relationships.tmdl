@@ -44,3 +44,7 @@ relationship bd25f9be-f62e-e518-7e7e-8810b6549e8d
 	fromColumn: Product.ProductSubCategoryKey
 	toColumn: ProductCategory.ProductSubcategoryKey
 
+relationship 81f6a9d7-cea7-7fe5-ebc1-3602e1af4f31
+	fromColumn: Sales.ResellerKey
+	toColumn: Reseller.ResellerKey
+
