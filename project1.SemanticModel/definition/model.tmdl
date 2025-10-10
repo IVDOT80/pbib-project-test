@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["Date","Customer","Product","ProductCategory","Reseller","ProductSubCategory","Sales","Sales Territory"]
+annotation PBI_QueryOrder = ["Date","Customer","Product","ProductCategory","Reseller","ProductSubCategory","Sales","Sales Territory","Geo","Customer-reference"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -23,6 +23,8 @@ ref table Reseller
 ref table ProductSubCategory
 ref table Sales
 ref table 'Sales Territory'
+ref table Geo
+ref table Customer-reference
 
 ref cultureInfo en-US
 

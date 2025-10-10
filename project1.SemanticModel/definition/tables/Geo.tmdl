@@ -1,0 +1,58 @@
+table Geo
+	lineageTag: a2a6d6dc-290b-423e-896b-3ee63da1c869
+
+	column Geo_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f791805-8710-41b8-830d-74c80b834d03
+		summarizeBy: none
+		sourceColumn: Geo_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country-Region
+		dataType: string
+		lineageTag: 13b9610f-5353-4fd7-ab0a-2c47457c9a49
+		summarizeBy: none
+		sourceColumn: Country-Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column State-Province
+		dataType: string
+		lineageTag: e55fced4-58a3-4456-b4bc-04b6dcd2f3d2
+		summarizeBy: none
+		sourceColumn: State-Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 24410a3a-299d-4e0e-a712-c0ca1dd44e2c
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Geo = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Users\IVDOT\Desktop\PowerBI_101_Youtube\Datasets\Test\AdventureWorks Sales - Copy.xlsx"), null, true),
+				    Customer_Sheet = Source{[Item="Customer",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Customer_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerKey", Int64.Type}, {"Customer ID", type text}, {"Customer", type text}, {"City", type text}, {"State-Province", type text}, {"Country-Region", type text}, {"Postal Code", type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"CustomerKey"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Duplicates",{{"CustomerKey", type text}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type1",{"Country-Region", "State-Province", "City"}),
+				    #"Removed Duplicates1" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates1", "Index", 1, 1, Int64.Type),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "Country-Region", "State-Province", "City"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Index", "Geo_key"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -17,14 +17,6 @@ table Customer
 
 		annotation SummarizationSetBy = Automatic
 
-	column Customer
-		dataType: string
-		lineageTag: 36abea41-7ef9-4a0d-a338-d69f03b6b10c
-		summarizeBy: none
-		sourceColumn: Customer
-
-		annotation SummarizationSetBy = Automatic
-
 	column City
 		dataType: string
 		lineageTag: 7fa512aa-80b1-47ce-bf21-cc60a9b4ef3e
@@ -57,6 +49,39 @@ table Customer
 
 		annotation SummarizationSetBy = Automatic
 
+	column First_name
+		dataType: string
+		lineageTag: e1296447-da91-4e6b-89c2-3988136565ef
+		summarizeBy: none
+		sourceColumn: First_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lasr_name
+		dataType: string
+		lineageTag: 56a18673-830e-48a3-80ed-212e69e507cd
+		summarizeBy: none
+		sourceColumn: Lasr_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Full_name
+		dataType: string
+		lineageTag: f56b1fd0-11c5-4517-97b0-52f98f906f35
+		summarizeBy: none
+		sourceColumn: Full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Geo_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f5b1f01f-b482-49fb-82b2-9c2bd5863479
+		summarizeBy: none
+		sourceColumn: Geo_key
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Customer = m
 		mode: import
 		source =
@@ -66,9 +91,17 @@ table Customer
 				    #"Promoted Headers" = Table.PromoteHeaders(Customer_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerKey", Int64.Type}, {"Customer ID", type text}, {"Customer", type text}, {"City", type text}, {"State-Province", type text}, {"Country-Region", type text}, {"Postal Code", type text}}),
 				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"CustomerKey"}),
-				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Duplicates",{{"CustomerKey", type text}})
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Duplicates",{{"CustomerKey", type text}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Changed Type1", "Customer", "Customer - Copy"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Duplicated Column",{{"Customer - Copy", "Full_name"}}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Renamed Columns", "Customer", Splitter.SplitTextByEachDelimiter({" "}, QuoteStyle.Csv, false), {"Customer.1", "Customer.2"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Customer.1", type text}, {"Customer.2", type text}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type2",{{"Customer.1", "First_name"}, {"Customer.2", "Lasr_name"}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Renamed Columns1", {"Country-Region", "State-Province", "City"}, Geo, {"Country-Region", "State-Province", "City"}, "Geo", JoinKind.LeftOuter),
+				    #"Expanded Geo" = Table.ExpandTableColumn(#"Merged Queries", "Geo", {"Geo_key"}, {"Geo.Geo_key"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Expanded Geo",{{"Geo.Geo_key", "Geo_key"}})
 				in
-				    #"Changed Type1"
+				    #"Renamed Columns2"
 
 	annotation PBI_ResultType = Table
 

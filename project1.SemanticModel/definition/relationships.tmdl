@@ -48,3 +48,16 @@ relationship 81f6a9d7-cea7-7fe5-ebc1-3602e1af4f31
 	fromColumn: Sales.ResellerKey
 	toColumn: Reseller.ResellerKey
 
+relationship AutoDetected_d5c9c608-938e-494a-822d-5ca126b18794
+	fromColumn: Sales.CustomerKey
+	toColumn: Customer-reference.CustomerKey
+
+relationship AutoDetected_1e90d530-ada9-40fb-a4bb-eb98da402168
+	fromColumn: Customer.Geo_key
+	toColumn: Geo.Geo_key
+
+relationship AutoDetected_f8e33ac0-6e21-4065-89e1-cf7aa1d2d6a9
+	isActive: false
+	fromColumn: Customer-reference.Geo_key
+	toColumn: Geo.Geo_key
+

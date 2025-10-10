@@ -11,7 +11,7 @@
         {
           "location": {
             "x": 0,
-            "y": 525.10389227095891
+            "y": 550.10389227095891
           },
           "nodeIndex": "Customer",
           "nodeLineageTag": "f65f10f8-1315-4330-a51f-a3c0ed16bde9",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 710.65840717078891,
-            "y": 396.10389227095891
+            "y": 421.10389227095891
           },
           "nodeIndex": "Date",
           "nodeLineageTag": "96f4263d-0549-4afa-a64c-2645b67a2144",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 410.61450705744852,
-            "y": 622.48793193589154
+            "y": 647.48793193589154
           },
           "nodeIndex": "Product",
           "nodeLineageTag": "08789109-d463-45d0-8ce9-1e83336fce0f",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 599.65840717078891,
-            "y": 972.66095469187132
+            "y": 997.66095469187132
           },
           "nodeIndex": "ProductCategory",
           "nodeLineageTag": "3a70a731-08c8-478c-803b-1776fbdbafc0",
@@ -63,7 +63,7 @@
         {
           "location": {
             "x": 315.51632575577753,
-            "y": 1048.2077845419178
+            "y": 1073.2077845419178
           },
           "nodeIndex": "ProductSubCategory",
           "nodeLineageTag": "506abe78-7a93-4522-a772-86addba3ea35",
@@ -76,7 +76,7 @@
         {
           "location": {
             "x": 575.24901029004582,
-            "y": 0
+            "y": 25
           },
           "nodeIndex": "Reseller",
           "nodeLineageTag": "7529fefb-9966-47f5-8d46-155b53e53937",
@@ -89,7 +89,7 @@
         {
           "location": {
             "x": 334.18523433078383,
-            "y": 272.21747553977207
+            "y": 297.21747553977207
           },
           "nodeIndex": "Sales",
           "nodeLineageTag": "c1f34057-6902-4273-aa42-5e98edbb9e12",
@@ -102,12 +102,38 @@
         {
           "location": {
             "x": 50,
-            "y": 115.8088920998058
+            "y": 140.8088920998058
           },
           "nodeIndex": "Sales Territory",
           "nodeLineageTag": "5d41c947-035a-4acf-9466-7948cb227f7b",
           "size": {
             "height": 190,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1328.6584071707889,
+            "y": 425.10389227095891
+          },
+          "nodeIndex": "Customer-reference",
+          "nodeLineageTag": "c4b7cabf-6aa0-442a-9037-aa3c6db0f1a0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1044.6584071707889,
+            "y": 487.10389227095891
+          },
+          "nodeIndex": "Geo",
+          "nodeLineageTag": "a2a6d6dc-290b-423e-896b-3ee63da1c869",
+          "size": {
+            "height": 176,
             "width": 234
           },
           "zIndex": 0
